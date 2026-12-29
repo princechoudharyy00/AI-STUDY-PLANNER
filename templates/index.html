@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a13"><title>PlanX — AI Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <div id="auth-view" class="auth-shell hidden">
+    <div class="auth-art"><a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-PlanX"></i></span> PlanX<span class="brand-dot">.</span></a>
+      <div class="auth-art-copy"><span class="eyebrow">YOUR PERSONAL LEARNING OS</span><h1>Make every<br><span>study hour</span><br>count.</h1><p>A calmer, smarter way to reach your next big goal.</p></div>
+      <div class="PlanX-graphic"><div class="PlanX-ring ring-a"></div><div class="PlanX-ring ring-b"></div><div class="PlanX-core"><i class="fa-solid fa-graduation-cap"></i></div><span class="PlanX-star star-a">✦</span><span class="PlanX-star star-b">✧</span></div>
+      <div class="auth-foot">© 2025 PlanX Study Planner</div>
+    </div>
+    <div class="auth-main"><div class="auth-form-wrap"><div class="mobile-brand brand"><span class="brand-mark"><i class="fa-solid fa-PlanX"></i></span> PlanX<span class="brand-dot">.</span></div><div id="auth-form"></div></div></div>
+  </div>
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand side-brand" href="#dashboard"><span class="brand-mark"><i class="fa-solid fa-PlanX"></i></span> PlanX<span class="brand-dot">.</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a href="#dashboard" data-page="dashboard"><i class="fa-solid fa-grid-2"></i><span>Overview</span></a>
+        <a href="#planner" data-page="planner"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI planner</span><b class="nav-new">AI</b></a>
+        <a href="#schedule" data-page="schedule"><i class="fa-regular fa-calendar"></i><span>My schedule</span></a>
+        <a href="#analytics" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+        <a href="#chat" data-page="chat"><i class="fa-regular fa-message"></i><span>AI tutor</span></a>
+        <a href="#reminders" data-page="reminders"><i class="fa-regular fa-bell"></i><span>Reminders</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-tip"><div class="tip-icon"><i class="fa-solid fa-sparkles"></i></div><strong>Small steps, big wins.</strong><p>Your next focused session is one click away.</p><a href="#planner">Plan a session <i class="fa-solid fa-arrow-right"></i></a></div>
+        <a href="#settings" class="settings-link" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <button class="profile-mini" id="profile-mini"><span class="avatar" id="mini-avatar">S</span><span class="profile-mini-copy"><b id="mini-name">Student</b><small>Free plan</small></span><i class="fa-solid fa-ellipsis"></i></button>
+      </div>
+    </aside>
+    <main class="main-area"><header class="topbar"><button id="menu-toggle" class="icon-button mobile-menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><b id="page-label">Overview</b></div><div class="top-actions"><div class="today-chip"><i class="fa-regular fa-calendar"></i><span id="today-label"></span></div><button class="icon-button notification-button" data-go="reminders" aria-label="Reminders"><i class="fa-regular fa-bell"></i><span class="notification-dot"></span></button><button class="avatar avatar-top" id="top-avatar">S</button></div></header>
+      <div id="page-content" class="page-content"></div>
+    </main>
+    <div id="toast-root" class="toast-root"></div>
+  </div>
+  <dialog id="modal" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></form><div id="modal-content"></div></dialog>
+</body></html>
